@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%236F4E37'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle'%3E%F0%9F%8F%BA%3C/text%3E%3C/svg%3E">
+    <title>Ceramics World</title>
+    <style>
+        /* Cozy Cream & Brown Color Palette */
+        :root {
+            --bg-cream: #F9F5F0;
+            --card-cream: #EFE6DD;
+            --accent-tan: #D4A373;
+            --primary-brown: #6F4E37;
+            --dark-espresso: #3E2723;
+            --text-muted: #5C4033;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--bg-cream);
+            color: var(--dark-espresso);
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: var(--primary-brown);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(62, 39, 35, 0.15);
+        }
+
+        .nav-brand {
+            color: var(--bg-cream);
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background-color: var(--bg-cream);
+            color: var(--dark-espresso);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-tan);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Header / Title Section */
+        header {
+            text-align: center;
+            padding: 4rem 1.5rem 2.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            color: var(--primary-brown);
+            margin-bottom: 0.75rem;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem 4rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin: 2.5rem 0 1.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: var(--primary-brown);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* 2x2 Grid Layout */
+        .grid-2x2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Ceramic Cards */
+        .card {
+            background-color: var(--card-cream);
+            padding: 1.5rem;
+            border-radius: 24px;
+            box-shadow: 0 6px 18px rgba(111, 78, 55, 0.08);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Curved Images */
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 24px; /* Curved edges */
+            margin-bottom: 1rem;
+            border: 3px solid var(--bg-cream);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            color: var(--primary-brown);
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* Other Info Section */
+        #other-info {
+            background-color: var(--card-cream);
+            padding: 2.5rem;
+            border-radius: 24px;
+            margin-top: 2rem;
+            border-left: 6px solid var(--primary-brown);
+        }
+
+        #other-info h2 {
+            color: var(--primary-brown);
+            margin-bottom: 1rem;
+        }
+
+        #other-info p {
+            margin-bottom: 0.8rem;
+            color: var(--dark-espresso);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: var(--primary-brown);
+            color: var(--bg-cream);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive design for smaller screens */
+        @media (max-width: 700px) {
+            .grid-2x2 {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 2.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-brand">Ceramics World</div>
+        <div class="nav-links">
+            <a href="#home" class="nav-btn">Home</a>
+            <a href="#other-info" class="nav-btn">OtherInfo</a>
+        </div>
+    </nav>
+
+    <!-- Hero Title -->
+    <header id="home">
+        <h1>Ceramics World</h1>
+        <p>Discover the warmth, texture, and timeless craft of handmade pottery and earth-fired clay.</p>
+    </header>
+
+    <main>
+        <!-- Type 1: Stoneware (Featured with more images in a 2x2 layout) -->
+        <section>
+            <div class="section-header">
+                <h2>Type 1: Rustic Stoneware</h2>
+                <p>Durable, earthy, and fired at high temperatures for everyday cozy living.</p>
+            </div>
+
+            <div class="grid-2x2">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=80" alt="Handcrafted Stoneware Mugs">
+                    <h3>Speckled Clay Mugs</h3>
+                    <p>Thick-walled stoneware mugs with natural iron speckles that keep your morning coffee warm.</p>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80" alt="Stoneware Dinner Bowls">
+                    <h3>Earthenware Serving Bowls</h3>
+                    <p>Wheel-thrown bowls finished in a matte oatmeal glaze, perfect for rustic table settings.</p>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=600&q=80" alt="Terracotta Stoneware Vases">
+                    <h3>Raw Clay Pitchers</h3>
+                    <p>Unglazed exterior textures paired with a waterproof glazed interior for fresh or dried florals.</p>
+                </div>
+
+                <div class="card">
+                    <img src="https://i.ebayimg.com/images/g/7igAAeSw1URp3zEH/s-l1200.png" alt="Stacked Ceramic Plates Colorful">
+                    <h3>Artisan Dinner Plates</h3>
+                    <p>Hand-shaped plates featuring organic rims and warm caramel undertones from kiln firing.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Type 2: Porcelain -->
+        <section>
+            <div class="section-header">
+                <h2>Type 2: Delicate Porcelain</h2>
+                <p>Smooth, refined, and translucent clay prized for its elegance and strength.</p>
+            </div>
+
+            <div class="grid-2x2">
+                <div class="card">
+                    <img src="https://graciechinashop.com/cdn/shop/products/3T0A0915copy_ce253c6f-e9c8-4780-8c19-914344e2d351.jpg?v=1658294350&width=1946" alt="Porcelain Teacup">
+                    <h3>Cream Porcelain Teacups</h3>
+                    <p>Lightweight and silky-smooth cups crafted from fine white kaolin clay for afternoon tea.</p>
+                </div>
+
+                <div class="card">
+                    <img src="https://goodies.la/cdn/shop/files/031125_083_1.jpg?v=1742942140" alt="Porcelain Decorative Vase">
+                    <h3>Minimalist Fluted Vases</h3>
+                    <p>Delicately carved porcelain vessels with a soft satin sheen that brightens any quiet corner.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Other Info Section -->
+        <section id="other-info">
+            <h2>OtherInfo: About Our Craft</h2>
+            <p><strong>What are Ceramics?</strong> Ceramics are objects made from natural clay that are shaped by hand or on a potter's wheel and hardened by intense heat in a kiln.</p>
+            <p><strong>Care Tips:</strong> While stoneware and porcelain are built to last, hand-washing with warm water helps preserve their natural glazes and prevents thermal shock.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Ceramics World. Crafted with warmth.</p>
+    </footer>
+
+</body>
+</html>
